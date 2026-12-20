@@ -12,8 +12,8 @@ For an end-to-end backlog pass rather than an individual preparation operation, 
 Read the project before creating work:
 
 ```sh
-blizzard hub project get "$PROJECT" --tenant "$TENANT" --hub-url "$HUB_URL"
-blizzard hub chunk list --project "$PROJECT" --tenant "$TENANT" --hub-url "$HUB_URL"
+winter hub project get "$PROJECT" --tenant "$TENANT" --hub-url "$HUB_URL"
+winter hub chunk list --project "$PROJECT" --tenant "$TENANT" --hub-url "$HUB_URL"
 ```
 
 Confirm that the work source and landing repositories are linked to that project, the intended graph is available, and
@@ -28,7 +28,7 @@ verified reference from the intended source. A batch of pointers mints one chunk
 together.
 
 ```sh
-blizzard hub chunk ingest "$POINTER" --project "$PROJECT" --tenant "$TENANT" --hub-url "$HUB_URL"
+winter hub chunk ingest "$POINTER" --project "$PROJECT" --tenant "$TENANT" --hub-url "$HUB_URL"
 ```
 
 Read back the returned chunk before proceeding. Ingest is not the same as promoting work into the ready queue.
@@ -47,9 +47,9 @@ not satisfy the dependent, and hand-completing it just to unblock work misrepres
 Declare real prerequisites before promotion:
 
 ```sh
-blizzard hub chunk depend "$CHUNK" "$PREREQUISITE" --tenant "$TENANT" --hub-url "$HUB_URL"
-blizzard hub chunk promote "$CHUNK" --tenant "$TENANT" --hub-url "$HUB_URL"
-blizzard hub queue get --project "$PROJECT" --tenant "$TENANT" --hub-url "$HUB_URL"
+winter hub chunk depend "$CHUNK" "$PREREQUISITE" --tenant "$TENANT" --hub-url "$HUB_URL"
+winter hub chunk promote "$CHUNK" --tenant "$TENANT" --hub-url "$HUB_URL"
+winter hub queue get --project "$PROJECT" --tenant "$TENANT" --hub-url "$HUB_URL"
 ```
 
 Queue order is not a dependency guarantee. Ready work still needs an eligible runner with capacity, compatible

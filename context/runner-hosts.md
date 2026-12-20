@@ -8,9 +8,9 @@ not imply shell access to a runner host. A local checkout of the application is 
 From an operator session, use the bound hub to read registrations and reported availability:
 
 ```sh
-blizzard hub runner list --tenant "$TENANT" --hub-url "$HUB_URL"
-blizzard hub runner get "$RUNNER" --tenant "$TENANT" --hub-url "$HUB_URL"
-blizzard hub runner-host get "$HOST" --tenant "$TENANT" --hub-url "$HUB_URL"
+winter hub runner list --tenant "$TENANT" --hub-url "$HUB_URL"
+winter hub runner get "$RUNNER" --tenant "$TENANT" --hub-url "$HUB_URL"
+winter hub runner-host get "$HOST" --tenant "$TENANT" --hub-url "$HUB_URL"
 ```
 
 Check the latest report, projects served, harness/capability compatibility, available capacity, held chunks, and brake
@@ -20,7 +20,7 @@ a slot; its consequences are in [work control](./work/control.md).
 On the actual host, with the workspace's approved local invocation, read its runtime directly:
 
 ```sh
-blizzard runner status --dir "$RUNTIME_DIR" --runner "$RUNNER"
+winter runner status --dir "$RUNTIME_DIR" --runner "$RUNNER"
 ```
 
 The host owns `RUNTIME_DIR`; do not infer it from this repository's location. The host's local API/panel and its
@@ -30,12 +30,12 @@ trying this machine's loopback address.
 
 ## Choose a brake, not a vague “pause the fleet”
 
-| Control                            | Effect                                                                                                                                            |
-| ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `blizzard hub runner pause RUNNER` | Stops that runner claiming new work. Existing chunks continue. Clear with hub `runner resume`.                                                    |
-| `blizzard runner pause`            | On the selected local runner, blocks new worker processes, including resumes/respawns; running workers continue. Clear with local `runner start`. |
-| Per-chunk control                  | Use [work control](./work/control.md) when one chunk, rather than admission, must be interrupted.                                                 |
-| Host daemon restart                | Interrupts workers managed by that daemon and must follow the machine's deployment/recovery runbook. Not a chunk retry.                           |
+| Control                          | Effect                                                                                                                                            |
+| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `winter hub runner pause RUNNER` | Stops that runner claiming new work. Existing chunks continue. Clear with hub `runner resume`.                                                    |
+| `winter runner pause`            | On the selected local runner, blocks new worker processes, including resumes/respawns; running workers continue. Clear with local `runner start`. |
+| Per-chunk control                | Use [work control](./work/control.md) when one chunk, rather than admission, must be interrupted.                                                 |
+| Host daemon restart              | Interrupts workers managed by that daemon and must follow the machine's deployment/recovery runbook. Not a chunk retry.                           |
 
 Neither runner brake is a drain. They are independent; clearing one does not clear the other. The local command must
 select the intended host/runtime and runner, particularly on a multi-runner host. Hub commands use the explicit bound

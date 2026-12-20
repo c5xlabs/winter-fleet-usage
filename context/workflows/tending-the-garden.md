@@ -63,7 +63,7 @@ user's pick is final.
 For each chosen pair, run:
 
 ```bash
-blizzard hub routine run "$ROUTINE" --scope "$SCOPE" --mode "$MODE" --project "$PROJECT" --tenant "$TENANT" --hub-url "$HUB_URL"
+winter hub routine run "$ROUTINE" --scope "$SCOPE" --mode "$MODE" --project "$PROJECT" --tenant "$TENANT" --hub-url "$HUB_URL"
 ```
 
 `ROUTINE` is the inventoried routine slug, `SCOPE` its chosen linked scope, and `MODE` the approved `full` or `delta`.

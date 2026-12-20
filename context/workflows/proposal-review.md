@@ -49,7 +49,7 @@ rollout status. Distinguish handed-off work from execution actually started and 
 List the selected project's proposals, newest first:
 
 ```bash
-blizzard hub garden-proposal list --project "$PROJECT" --tenant "$TENANT" --hub-url "$HUB_URL"
+winter hub garden-proposal list --project "$PROJECT" --tenant "$TENANT" --hub-url "$HUB_URL"
 ```
 
 The open ones have no `closure`. Read every open body in full and the findings it cites, using
@@ -89,7 +89,7 @@ Anything that fails drops to **for consideration**, with the reason it failed.
 Put the surviving list to the user. Accept only what they approve:
 
 ```bash
-blizzard hub garden-proposal accept "$PROPOSAL" --reason "$REASON" --tenant "$TENANT" --hub-url "$HUB_URL"
+winter hub garden-proposal accept "$PROPOSAL" --reason "$REASON" --tenant "$TENANT" --hub-url "$HUB_URL"
 ```
 
 Use the returned proposal ID and an approved reason naming the review and its date. This ordinary acceptance path mints

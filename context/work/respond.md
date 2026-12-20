@@ -5,8 +5,8 @@ resolve the other. Establish the target through [connection.md](../connection.md
 interactions:
 
 ```sh
-blizzard hub question list --project "$PROJECT" --tenant "$TENANT" --hub-url "$HUB_URL"
-blizzard hub decision list --project "$PROJECT" --tenant "$TENANT" --hub-url "$HUB_URL"
+winter hub question list --project "$PROJECT" --tenant "$TENANT" --hub-url "$HUB_URL"
+winter hub decision list --project "$PROJECT" --tenant "$TENANT" --hub-url "$HUB_URL"
 ```
 
 Match the interaction's chunk and node to the work you intend to steer. Read the question or gate, its evidence, prior
@@ -21,13 +21,13 @@ one from a chunk ID.
 For a question, `ANSWER` is the intended human response:
 
 ```sh
-blizzard hub question answer "$QUESTION" "$ANSWER" --tenant "$TENANT" --hub-url "$HUB_URL"
+winter hub question answer "$QUESTION" "$ANSWER" --tenant "$TENANT" --hub-url "$HUB_URL"
 ```
 
 For a gate, `CHOICE` is a value read from that specific open decision, not an invented synonym such as “continue”:
 
 ```sh
-blizzard hub decision resolve "$DECISION" "$CHOICE" --note "$NOTE" --tenant "$TENANT" --hub-url "$HUB_URL"
+winter hub decision resolve "$DECISION" "$CHOICE" --note "$NOTE" --tenant "$TENANT" --hub-url "$HUB_URL"
 ```
 
 A gate may be declared by the graph or imposed by a runner's configuration. Read the origin and check evidence. A choice

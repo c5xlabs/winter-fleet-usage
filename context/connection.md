@@ -44,7 +44,7 @@ shell before using an example; do not copy an unset placeholder into a live call
 For a hub requiring human sign-in, follow its approved login flow:
 
 ```sh
-blizzard hub login --hub-url "$HUB_URL"
+winter hub login --hub-url "$HUB_URL"
 ```
 
 Use `--paste` only when the approved headless flow needs it. A human session and a runner's machine token are different
@@ -54,8 +54,8 @@ different identity.
 Start with a scoped read:
 
 ```sh
-blizzard hub project get "$PROJECT" --tenant "$TENANT" --hub-url "$HUB_URL"
-blizzard hub status --project "$PROJECT" --tenant "$TENANT" --hub-url "$HUB_URL"
+winter hub project get "$PROJECT" --tenant "$TENANT" --hub-url "$HUB_URL"
+winter hub status --project "$PROJECT" --tenant "$TENANT" --hub-url "$HUB_URL"
 ```
 
 Confirm the returned project, linked sources, and repositories match the task. Project-scoped list commands accept

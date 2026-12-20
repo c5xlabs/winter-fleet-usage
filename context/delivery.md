@@ -18,9 +18,9 @@ configuration edit is not proof an in-flight submission changed policy or landin
 Read the repository and the chunk's flow record using IDs returned by inspection:
 
 ```sh
-blizzard hub repo get "$REPOSITORY" --tenant "$TENANT" --hub-url "$HUB_URL"
-blizzard hub flow get "$FLOW" --tenant "$TENANT" --hub-url "$HUB_URL"
-blizzard hub flow get "$FLOW" --record --tenant "$TENANT" --hub-url "$HUB_URL"
+winter hub repo get "$REPOSITORY" --tenant "$TENANT" --hub-url "$HUB_URL"
+winter hub flow get "$FLOW" --tenant "$TENANT" --hub-url "$HUB_URL"
+winter hub flow get "$FLOW" --record --tenant "$TENANT" --hub-url "$HUB_URL"
 ```
 
 A flow is one repository branch's landing line, shared across projects. A chunk may be waiting its turn rather than

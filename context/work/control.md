@@ -22,7 +22,7 @@ interactions at the displaced position. A standing chunk pause still needs to be
 An operator note on requeue or restart explains the resolved problem to later sessions:
 
 ```sh
-blizzard hub chunk requeue "$CHUNK" --note "$NOTE" --tenant "$TENANT" --hub-url "$HUB_URL"
+winter hub chunk requeue "$CHUNK" --note "$NOTE" --tenant "$TENANT" --hub-url "$HUB_URL"
 ```
 
 `NOTE` should contain the actual resolution, not a generic instruction to try harder. These notes become part of the

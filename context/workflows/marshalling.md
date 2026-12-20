@@ -63,14 +63,14 @@ Once grouping and dependency assessment are complete, promote approved, prepared
 blocked on its prerequisite; priority is not a substitute for the dependency edge. Excluded or unapproved work stays
 unpromoted, even if the user broadly asked to marshal.
 
-A chunk keeps the tenant's default urgency unless the user names another. `blizzard hub urgency list` shows the tenant's
+A chunk keeps the tenant's default urgency unless the user names another. `winter hub urgency list` shows the tenant's
 urgencies, most urgent first, and marks the default.
 
 Do not rely on promotion order to make work urgent. When authorized work must jump the line, set its urgency to the
 appropriate tenant urgency by ID or slug:
 
 ```sh
-blizzard hub chunk set "$CHUNK" --urgency "$URGENCY" --tenant "$TENANT" --hub-url "$HUB_URL"
+winter hub chunk set "$CHUNK" --urgency "$URGENCY" --tenant "$TENANT" --hub-url "$HUB_URL"
 ```
 
 Urgency does not grant approval, satisfy dependencies, or make a runner available or eligible. The edit leaves rank
@@ -84,7 +84,7 @@ project-scoped request does not authorize reprioritizing another project's work,
 For a runner that could serve the work, inspect the hub's explanation:
 
 ```sh
-blizzard hub runner next "$RUNNER" --tenant "$TENANT" --hub-url "$HUB_URL"
+winter hub runner next "$RUNNER" --tenant "$TENANT" --hub-url "$HUB_URL"
 ```
 
 It shows the next chunk and passed chunks with reasons, including blocked prerequisites or ineligibility. This is the
