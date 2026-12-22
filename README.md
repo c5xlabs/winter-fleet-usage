@@ -18,11 +18,11 @@ Winter workspaces can declare both roles in `.winter/config.toml`:
 ```toml
 [[project_repository]]
 name = "blizzard-usage"
-url = "https://github.com/paul-gross/blizzard-usage.git"
+url = "https://github.com/c5xlabs/winter-fleet-usage.git"
 
 [[standalone_repository]]
 name = "blizzard-usage"
-url = "https://github.com/paul-gross/blizzard-usage.git"
+url = "https://github.com/c5xlabs/winter-fleet-usage.git"
 path = ".winter/ext/usage"
 ```
 

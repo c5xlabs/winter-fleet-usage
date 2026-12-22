@@ -2,7 +2,7 @@
 
 How the user works the hub's open garden proposals with an agent: read every one, sort them into three tiers, and settle
 the tiers in order, cheapest first. The
-[application reference](https://github.com/paul-gross/blizzard/blob/master/docs/deployment/findings-and-proposals.md)
+[application reference](https://github.com/c5xlabs/winter-fleet/blob/master/docs/deployment/findings-and-proposals.md)
 owns the proposal and finding lifecycle; this workflow owns the review session.
 
 Use this when asked to run a proposal review or to go through, triage, or decide the hub's proposals. A workspace's

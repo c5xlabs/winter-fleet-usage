@@ -12,7 +12,7 @@ Resolve the adopting workspace's [binding](../connection.md) and gardening polic
 project; do not silently widen a project-scoped request to the tenant. The workspace supplies scope ground, criteria
 owners, repository base refs, and any additional exclusions. This pass mints runs and never fixes code itself. Check the
 installed commands' `--help`; the
-[application reference](https://github.com/paul-gross/blizzard/blob/master/docs/deployment/routines-and-scopes.md) owns
+[application reference](https://github.com/c5xlabs/winter-fleet/blob/master/docs/deployment/routines-and-scopes.md) owns
 their exact contracts.
 
 ## 1. Inventory
