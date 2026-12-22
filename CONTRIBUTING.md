@@ -7,7 +7,7 @@ agent-facing Markdown. Author guidance directly in Markdown under [context/](./c
 [index.md](./index.md) is the extension discovery entry and routes to that hub.
 
 Keep exact command schemas and implementation/deployment details in the
-[Blizzard application](https://github.com/paul-gross/blizzard). Verify behavior against its current operator docs and
+[Blizzard application](https://github.com/c5xlabs/winter-fleet). Verify behavior against its current operator docs and
 exported `contracts/cli/{hub,runner}.json`, then check applicability to deployed versions. Prefer a small task example
 to a copied command reference. Do not embed this corpus as hand-maintained application strings or require a CLI release
 to ship a prose edit.
