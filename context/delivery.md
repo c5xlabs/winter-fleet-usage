@@ -52,7 +52,7 @@ After the merge, verify the forge's actual merged state and landed revision, the
 delivery evidence and graph progress. Repositories can land independently, so a partly landed chunk may still have an
 open PR elsewhere. Closing a PR without merging is not a landing.
 
-A manual merge and completion of the full Blizzard graph are different milestones. Subsequent steps, such as
+A manual merge and completion of the full Winter Fleet graph are different milestones. Subsequent steps, such as
 retrospective, may remain. Do not use `chunk done` just to clear `delivering`; it is the explicit hand-completion
 described in [work control](./work/control.md), not a refresh button. If the hub does not observe a confirmed merge,
 report the chunk, PR, revision, poll/event evidence, and deployed version before choosing a recovery.
