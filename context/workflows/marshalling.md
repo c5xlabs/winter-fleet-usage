@@ -75,9 +75,9 @@ winter hub chunk set "$CHUNK" --urgency "$URGENCY" --tenant "$TENANT" --hub-url 
 
 Urgency does not grant approval, satisfy dependencies, or make a runner available or eligible. The edit leaves rank
 unchanged. For how urgency and rank affect claims, see
-[claim order](blizzard-context:/domain/work/ranking.md#claim-order-is-not-a-third-ranked-list). Inspect the queue and
-use manual rank moves when warranted by local policy. The queue is shared across projects in the tenant: a
-project-scoped request does not authorize reprioritizing another project's work, whether by urgency or rank.
+[claim order](https://github.com/c5xlabs/winter-fleet-context/blob/master/domain/work/ranking.md#claim-order-is-not-a-third-ranked-list).
+Inspect the queue and use manual rank moves when warranted by local policy. The queue is shared across projects in the
+tenant: a project-scoped request does not authorize reprioritizing another project's work, whether by urgency or rank.
 
 ## Investigate stalled urgent work
 

@@ -19,7 +19,7 @@ The adopting workspace supplies these facts, in its own context rather than this
 An agent entry can eagerly load the small usage router and point to the local binding, for example:
 
 ```markdown
-- IMPORTANT: @.winter/ext/winter-fleet-usage/index.md — how to use Blizzard
+- IMPORTANT: @.winter/ext/winter-fleet-usage/index.md — how to use Winter Fleet
 - Before fleet calls, read context/blizzard-binding.md for this workspace's target and authority.
 ```
 
