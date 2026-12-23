@@ -23,10 +23,10 @@ url = "https://github.com/c5xlabs/winter-fleet-usage.git"
 [[standalone_repository]]
 name = "blizzard-usage"
 url = "https://github.com/c5xlabs/winter-fleet-usage.git"
-path = ".winter/ext/usage"
+path = ".winter/ext/winter-fleet-usage"
 ```
 
-Run `winter ws init --all` to reconcile. The context-only manifest lets Winter discover `index.md`; the standalone is
+Run `winter workspace setup` to reconcile. The context-only manifest lets Winter discover `index.md`; the standalone is
 the adopted copy and the project worktrees are for edits. No README entry override is needed. Without Winter, a normal
 clone and a link to `index.md` work just as well.
 
