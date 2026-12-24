@@ -4,7 +4,8 @@ The verification methods for a change to this repository.
 
 ## Commands
 
-Run from the repository root. This repository has no CI and no scripts or tests of its own, so nothing else runs them.
+Run from the repository root. `./scripts/check-build.sh` runs both and prints the command that fixes each failure. This
+repository has no CI and no tests of its own, so nothing else runs them.
 
 | Method                           | Command                         |
 | -------------------------------- | ------------------------------- |
