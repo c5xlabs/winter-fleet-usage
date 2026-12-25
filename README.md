@@ -4,7 +4,7 @@ Teaches your agents to use [Winter Fleet](https://github.com/c5xlabs/winter-flee
 coding agents. Add it to a workspace, and an agent there can queue work, follow it, answer the fleet's questions and see
 it land, by following a page for each task. The pages read just as well for people.
 
-📚 **Documentation:** <https://paul-gross.github.io/winter-docs/fleet/>
+📚 **Documentation:** <https://winter.c5xlabs.com/docs/fleet/>
 
 ## ✨ Features
 
