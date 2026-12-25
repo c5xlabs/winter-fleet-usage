@@ -1,7 +1,8 @@
 # Inspect work before intervening
 
 Start from the bound tenant and project, as [connection.md](../connection.md) describes. Use the board's project lens or
-a scoped chunk list to identify the chunk; match its work items, not just a similar title.
+a scoped chunk list to identify the chunk; match its work items, not just a similar title. The plain list holds
+unfinished chunks and recently finished ones; add `--all` for a chunk that finished earlier.
 
 ```sh
 winter hub chunk list --project "$PROJECT" --tenant "$TENANT" --hub-url "$HUB_URL"

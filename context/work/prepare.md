@@ -13,13 +13,14 @@ Read the project before creating work:
 
 ```sh
 winter hub project get "$PROJECT" --tenant "$TENANT" --hub-url "$HUB_URL"
-winter hub chunk list --project "$PROJECT" --tenant "$TENANT" --hub-url "$HUB_URL"
+winter hub chunk list --all --project "$PROJECT" --tenant "$TENANT" --hub-url "$HUB_URL"
 ```
 
 Confirm that the work source and landing repositories are linked to that project, the intended graph is available, and
-existing chunks do not already own the work. Tenant-owned sources and repositories are not automatically linked to every
-project. A Git clone or a new workspace repository declaration does not register or link anything in the live hub. Ask
-for separate authorization when configuration is missing.
+existing chunks do not already own the work. `--all` includes chunks that finished long ago, which the plain list leaves
+out. Tenant-owned sources and repositories are not automatically linked to every project. A Git clone or a new workspace
+repository declaration does not register or link anything in the live hub. Ask for separate authorization when
+configuration is missing.
 
 ## Shape the chunk
 
