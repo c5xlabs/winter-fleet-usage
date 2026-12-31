@@ -33,8 +33,13 @@ chunk's continuing context. Use the same `--tenant` and `--hub-url` leaf options
 Work that runs as a person or an identity, and whose graph has a step that acts on the hub, can be steered only by
 someone who holds all the access it runs with. Without it, restarting a promoted chunk, changing its graph or who it
 runs as, grouping others into it, or requeueing it with a note is refused as `outranked-by-work`, and the message names
-the verb you lack. Pause, resume, stop, done, and a requeue without a note need no more than usual. Editing or enabling
-a cadence that runs as a person or an identity is held the same way.
+the verb you lack. Pause, resume, stop, done, and a requeue without a note need no more than usual.
+
+The same holds for what such work is built from:
+
+- editing or enabling a cadence that runs as a person or an identity, or editing a routine or scope it uses
+- minting, enabling or retiring a graph such work can reach, changing whether that graph follows its latest version, or
+  changing the default graph from or to it, when a step in it or in a graph it leads to acts on the hub
 
 Do not work around the refusal by dropping the note or minting the work again. Ask someone who holds that access.
 

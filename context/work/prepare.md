@@ -36,11 +36,11 @@ winter hub chunk ingest "$POINTER" --project "$PROJECT" --tenant "$TENANT" --hub
 A graph can mark steps that act on the hub. `--run-as` chooses the access those steps get; every other step gets none,
 whatever you choose. It needs `agent-access` on at the hub, and the command says so when it is off.
 
-| Choice             | What steps that act on the hub may do                                                         |
-| ------------------ | --------------------------------------------------------------------------------------------- |
-| `builder`          | Nothing on the hub. The default.                                                              |
-| `person`           | What the person the work answers to may do. Promoting a chunk can change who that is.         |
-| An identity's name | What that automation identity was granted. Use its id when it is named `builder` or `person`. |
+| Choice             | What steps that act on the hub may do                                                                                            |
+| ------------------ | -------------------------------------------------------------------------------------------------------------------------------- |
+| `builder`          | Nothing on the hub. The default.                                                                                                 |
+| `person`           | What the person the work answers to may do. Promoting a chunk can change who that is.                                            |
+| An identity's name | What both that automation identity and the person the work answers to may do. Use its id when it is named `builder` or `person`. |
 
 ```sh
 winter hub chunk ingest "$POINTER" --run-as "$IDENTITY" --project "$PROJECT" --tenant "$TENANT" --hub-url "$HUB_URL"
