@@ -33,6 +33,11 @@ winter hub decision resolve "$DECISION" "$CHOICE" --note "$NOTE" --tenant "$TENA
 A gate may be declared by the graph or imposed by a runner's configuration. Read the origin and check evidence. A choice
 that overrides failed checks is a substantive approval decision, not a harmless acknowledgement.
 
+An answer or a note is an instruction to the agent. When the chunk runs as a person or an identity and its graph has a
+step that acts on the hub, answering a question or resolving a decision with a note needs all the access the work runs
+with. Otherwise the hub refuses it as `outranked-by-work` and names the verb you lack. Ask someone who holds that access
+to answer; do not drop a note that matters only to get the decision through.
+
 Only the first answer or resolution counts. If somebody else resolved it or a restart closed it, reread the accepted
 result and current chunk state; do not create a competing interaction. Confirm the accepted response and subsequent
 progress. Runner reconciliation may take a tick, and independent holds can remain; use [control.md](./control.md) only

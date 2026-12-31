@@ -51,6 +51,10 @@ Use `--paste` only when the approved headless flow needs it. A human session and
 identities; never borrow the runner token to bypass human access. A permission refusal calls for the right access, not a
 different identity.
 
+While `agent-access` is on at the hub, sessions the fleet launches carry `WR_FLEET`, and hub commands in them never use
+the machine's sign-in or an access key installed there. They use only the token that step was given, and most steps are
+given none; [workers.md](./workers.md) covers those that are.
+
 Start with a scoped read:
 
 ```sh
