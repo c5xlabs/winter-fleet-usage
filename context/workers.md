@@ -52,6 +52,20 @@ command's result and the staged readback; do not claim a failed submission succe
 push, merge, or proof that checks passed. Use the assignment's own completion mechanism and choices after satisfying its
 outputs, not the operator's `chunk done` command.
 
+## Act on the hub only when the step may
+
+A step has access to the hub only when its graph marks it as one that acts on the hub and its work runs as a person or
+an automation identity. Every other step runs as a builder, with none. In a step that has access, `winter hub` works
+with no sign-in, and with no `--hub-url` or `--tenant`: the session carries them, and they end with the step.
+
+```sh
+winter hub whoami
+```
+
+Do only what the step asks. When the hub refuses a command, the refusal names the verb the step lacks, and
+`this step has no access to the hub` means it was given none. Report either in the step's result, or ask when the step
+cannot go on. Never look for another credential, sign in, or use one stored on the machine.
+
 ## Ask instead of inventing authority
 
 When the step needs a human answer, use the injected worker interface:

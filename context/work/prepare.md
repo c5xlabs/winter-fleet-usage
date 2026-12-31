@@ -33,6 +33,23 @@ together.
 winter hub chunk ingest "$POINTER" --project "$PROJECT" --tenant "$TENANT" --hub-url "$HUB_URL"
 ```
 
+A graph can mark steps that act on the hub. `--run-as` chooses the access those steps get; every other step gets none,
+whatever you choose. It needs `agent-access` on at the hub, and the command says so when it is off.
+
+| Choice             | What steps that act on the hub may do                                                         |
+| ------------------ | --------------------------------------------------------------------------------------------- |
+| `builder`          | Nothing on the hub. The default.                                                              |
+| `person`           | What the person the work answers to may do. Promoting a chunk can change who that is.         |
+| An identity's name | What that automation identity was granted. Use its id when it is named `builder` or `person`. |
+
+```sh
+winter hub chunk ingest "$POINTER" --run-as "$IDENTITY" --project "$PROJECT" --tenant "$TENANT" --hub-url "$HUB_URL"
+```
+
+`item create`, `routine run`, `cadence create`, and `cadence edit` take it too, and `chunk set` changes it on an
+existing chunk. You can choose only access you hold yourself: a refusal names the verb you lack. Leave the default
+unless the work must act on the hub, and then prefer an identity with only the access it needs.
+
 Read back the returned chunk before proceeding. Ingest is not the same as promoting work into the ready queue.
 
 | Operation                             | Choose it when                                                                                                                                               |

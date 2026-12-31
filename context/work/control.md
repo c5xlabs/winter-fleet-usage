@@ -28,11 +28,22 @@ winter hub chunk requeue "$CHUNK" --note "$NOTE" --tenant "$TENANT" --hub-url "$
 `NOTE` should contain the actual resolution, not a generic instruction to try harder. These notes become part of the
 chunk's continuing context. Use the same `--tenant` and `--hub-url` leaf options with the other hub controls.
 
+## When the work outranks you
+
+Work that runs as a person or an identity, and whose graph has a step that acts on the hub, can be steered only by
+someone who holds all the access it runs with. Without it, restarting a promoted chunk, changing its graph or who it
+runs as, grouping others into it, or requeueing it with a note is refused as `outranked-by-work`, and the message names
+the verb you lack. Pause, resume, stop, done, and a requeue without a note need no more than usual. Editing or enabling
+a cadence that runs as a person or an identity is held the same way.
+
+Do not work around the refusal by dropping the note or minting the work again. Ask someone who holds that access.
+
 ## Verify the effect
 
 Read the chunk and relevant events again after an accepted change. Hub acceptance and runner reconciliation are
 separate: an interruption or respawn may occur on the next tick. On a refusal, refresh the state and understand the
-reason instead of trying neighboring verbs until one succeeds.
+reason instead of trying neighboring verbs until one succeeds. To see what agents themselves changed, use the events
+filter in [inspect.md](./inspect.md#follow-the-evidence).
 
 Answering a question does not unpause a chunk. Releasing a claim does not settle a gate. Ending a chunk is not a
 substitute for repairing delivery; [delivery.md](../delivery.md) owns that diagnosis.

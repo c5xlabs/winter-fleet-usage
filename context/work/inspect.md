@@ -30,6 +30,13 @@ Read relevant events rather than restarting on the strength of a status badge:
 winter hub events --chunk "$CHUNK" --project "$PROJECT" --limit 30 --tenant "$TENANT" --hub-url "$HUB_URL"
 ```
 
+`--actor` shows what was changed on the hub instead of what happened to the work: `agents` for every agent, or
+`identity:ID` for one automation identity, by its id.
+
+```sh
+winter hub events --actor agents --limit 30 --tenant "$TENANT" --hub-url "$HUB_URL"
+```
+
 The current step may not yet have an accepted transition. A missing transition is not proof no worker ran; correlate its
 session and events. Recorded transcripts can be incomplete or cut short, and require transcript-read permission. List
 recorded segments before selecting one:
