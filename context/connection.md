@@ -64,7 +64,25 @@ winter hub status --project "$PROJECT" --tenant "$TENANT" --hub-url "$HUB_URL"
 
 Confirm the returned project, linked sources, and repositories match the task. Project-scoped list commands accept
 `--project`; commands addressing a chunk by ID generally do not. Read the chunk and verify its project before a
-mutation. The board's project lens is a view filter, not a different authorization boundary.
+mutation. The board's project lens only filters what is shown; what you can reach is decided by your access.
+
+## What your access means
+
+Access is a **role** in an **area**. A role is a named set of verbs, such as `fleet:view` or `chunk:control`, and the
+area is the whole tenant or one project. You may hold different roles in different projects, and none in others. An
+access key or a fleet step can hold less than the person it acts for.
+
+| What you see                                                 | What it means                                                                                                                                                                             |
+| ------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| A project, or a chunk in it, is missing or answers not found | It may not exist, or you may hold no role that reaches it. The hub answers both the same way, so report both possibilities. Do not recreate it, and do not conclude that nobody holds it. |
+| A list or the queue looks short                              | Without a tenant-wide role it holds only what you can reach, numbered from there, and does not say that anything is left out.                                                             |
+| `needs chunk:control in blizzard`                            | You reach the record but lack that verb. The refusal names the verb and the area to ask for: a project's slug, or `tenant`.                                                               |
+
+From 0.8.0, `winter hub whoami` shows who you act as, and `winter hub verb list` says what each verb allows.
+
+When access is missing, ask the operator for that verb in that area, and stop there. Granting roles, inviting people and
+[handing work over](./work/inspect.md#find-what-waits-for-a-person) are the operator's to do, even when your own access
+would allow them. Never widen your own access, or look for another command, key or identity that gets past a refusal.
 
 On connection or authorization failure, report the target, command, and sanitized error. Preserve the distinction
 between unreachable hub, expired login, denied permission, and unknown resource; none justifies silently switching

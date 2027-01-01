@@ -47,8 +47,9 @@ Do not work around the refusal by dropping the note or minting the work again. A
 
 Read the chunk and relevant events again after an accepted change. Hub acceptance and runner reconciliation are
 separate: an interruption or respawn may occur on the next tick. On a refusal, refresh the state and understand the
-reason instead of trying neighboring verbs until one succeeds. To see what agents themselves changed, use the events
-filter in [inspect.md](./inspect.md#follow-the-evidence).
+reason instead of trying neighboring verbs until one succeeds. A refusal such as `needs chunk:control in blizzard` is
+about [your access](../connection.md#what-your-access-means): ask for that verb there. To see what agents themselves
+changed, use the events filter in [inspect.md](./inspect.md#follow-the-evidence).
 
 Answering a question does not unpause a chunk. Releasing a claim does not settle a gate. Ending a chunk is not a
 substitute for repairing delivery; [delivery.md](../delivery.md) owns that diagnosis.
