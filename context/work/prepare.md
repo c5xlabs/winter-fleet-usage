@@ -57,7 +57,11 @@ Read back the returned chunk before proceeding. Ingest is not the same as promot
 | `chunk group SURVIVOR MERGED...`      | Unclaimed, unfinished chunks in the same project should become one unit. The survivor gains their items and dependencies; this is not an ordering operation. |
 | `chunk depend DEPENDENT PREREQUISITE` | One chunk must wait until another is done. The dependent is the first argument.                                                                              |
 | `chunk promote CHUNK`                 | The work is approved and sufficiently prepared to become claimable.                                                                                          |
-| `queue move CHUNK POSITION`           | You are changing ready-queue priority, not declaring a prerequisite. Position zero is the front.                                                             |
+| `queue move CHUNK --front`            | You are changing ready-queue priority, not declaring a prerequisite. `--after CHUNK` and the other forms are in its `--help`.                                |
+
+Each takes its own verb in the chunk's project. Ingesting takes `chunk:ingest`. Grouping, declaring a prerequisite and
+promoting take `chunk:control`. Reordering the queue or the backlog takes `queue:reorder`, so you may be able to do one
+and not another. Promoting a chunk, or grouping others into a promoted one, also makes it answer to you.
 
 Group only after checking each chunk's scope and dependency edges. The product refuses invalid states and dependency
 cycles; do not bypass refusals by minting duplicate work. A prerequisite blocks until it is **done**: stopping it does
@@ -73,7 +77,10 @@ winter hub queue get --project "$PROJECT" --tenant "$TENANT" --hub-url "$HUB_URL
 
 Queue order is not a dependency guarantee. Ready work still needs an eligible runner with capacity, compatible
 capabilities, and no remaining holds. Inspect those facts through [inspect.md](./inspect.md) if a promoted chunk does
-not start. Reordering may affect other projects sharing the tenant's queue; inspect the full queue and local priority
-policy before an authorized move.
+not start.
+
+The tenant has one queue, shared by its projects. With `queue:reorder` across the tenant, a move may pass other
+projects' chunks, so inspect the full queue and local priority policy first. From 0.8.0 you may hold it in some projects
+only. Then your chunks move among the places those projects already hold, and every other chunk stays where it was.
 
 [Back to work](./index.md)
