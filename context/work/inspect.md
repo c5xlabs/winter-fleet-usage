@@ -63,8 +63,9 @@ excerpts.
 Every chunk and cadence answers to one person. A cadence answers to whoever created it. A chunk answers to whoever
 ingested it, or to the cadence's person if a cadence added it, then to whoever promotes it or groups other chunks into
 it once promoted. The operator can hand over a person's work, which moves all their unfinished chunks and all their
-cadences at once, never a single one. When that person leaves the tenant, the hub may hold their work at its next step
-until someone takes it over. A ready chunk that no runner takes may be waiting for this. From 0.8.0:
+cadences at once, never a single one. It moves their sentinels too where the hub has the `sentinels` flag on. When that
+person leaves the tenant, the hub may hold their work at its next step until someone takes it over. A ready chunk that
+no runner takes may be waiting for this. From 0.8.0:
 
 ```sh
 winter hub chunk list --awaiting-person --project "$PROJECT" --tenant "$TENANT" --hub-url "$HUB_URL"

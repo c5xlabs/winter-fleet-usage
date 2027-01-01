@@ -74,8 +74,8 @@ different roles in different projects, and none in others. That takes the hub fl
 default; while it is off, new roles are given across the tenant only. An access key or a fleet step can hold less than
 the person it acts for.
 
-The refusals below are worded as from 0.8.0. An earlier hub answers `missing permission 'chunk:control'` and names no
-area.
+The refusals below are worded as from 0.8.0. An earlier hub's refusal begins `missing permission`, names the verb and
+gives no area.
 
 | What you see                                                 | What it means                                                                                                                                                                                            |
 | ------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
