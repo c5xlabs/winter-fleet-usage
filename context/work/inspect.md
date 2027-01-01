@@ -60,9 +60,11 @@ excerpts.
 
 ## Find what waits for a person
 
-Every chunk and cadence answers to one person: whoever ingested a chunk, then whoever promoted it, and whoever created a
-cadence. When that person leaves the tenant, the hub may hold their work at its next step until someone takes it over. A
-ready chunk that no runner takes may be waiting for this. From 0.8.0:
+Every chunk and cadence answers to one person. A cadence answers to whoever created it. A chunk answers to whoever
+ingested it, or to the cadence's person if a cadence added it, then to whoever promotes it or groups other chunks into
+it once promoted. The operator can hand either to someone else. When that person leaves the tenant, the hub may hold
+their work at its next step until someone takes it over. A ready chunk that no runner takes may be waiting for this.
+From 0.8.0:
 
 ```sh
 winter hub chunk list --awaiting-person --project "$PROJECT" --tenant "$TENANT" --hub-url "$HUB_URL"

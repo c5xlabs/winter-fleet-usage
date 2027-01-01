@@ -72,11 +72,12 @@ Access is a **role** in an **area**. A role is a named set of verbs, such as `fl
 area is the whole tenant or one project. You may hold different roles in different projects, and none in others. An
 access key or a fleet step can hold less than the person it acts for.
 
-| What you see                                                 | What it means                                                                                                                                                                             |
-| ------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| A project, or a chunk in it, is missing or answers not found | It may not exist, or you may hold no role that reaches it. The hub answers both the same way, so report both possibilities. Do not recreate it, and do not conclude that nobody holds it. |
-| A list or the queue looks short                              | Without a tenant-wide role it holds only what you can reach, numbered from there, and does not say that anything is left out.                                                             |
-| `needs chunk:control in blizzard`                            | You reach the record but lack that verb. The refusal names the verb and the area to ask for: a project's slug, or `tenant`.                                                               |
+| What you see                                                 | What it means                                                                                                                                                                                            |
+| ------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| A project, or a chunk in it, is missing or answers not found | It may not exist, or you may hold no role that reaches it. The hub answers both the same way, so report both possibilities. Do not recreate it, and do not conclude that nobody holds it.                |
+| A list or the queue looks short                              | Without a tenant-wide role it holds only what you can reach, numbered from there, and does not say that anything is left out.                                                                            |
+| `needs chunk:control in blizzard`                            | You reach the record but lack that verb. The refusal names the verb and the area to ask for: a project's slug, or `tenant`.                                                                              |
+| `needs chunk:control in project`                             | You hold that verb nowhere, and the hub refused before looking the record up, so this does not show that it exists. `project` is the word itself, not a slug: ask for the verb in the project you meant. |
 
 From 0.8.0, `winter hub whoami` shows who you act as, and `winter hub verb list` says what each verb allows.
 
