@@ -69,8 +69,13 @@ mutation. The board's project lens only filters what is shown; what you can reac
 ## What your access means
 
 Access is a **role** in an **area**. A role is a named set of verbs, such as `fleet:view` or `chunk:control`, and the
-area is the whole tenant or one project. You may hold different roles in different projects, and none in others. An
-access key or a fleet step can hold less than the person it acts for.
+area is the whole tenant or one project. From 0.8.0 a hub can also give roles in single projects, so you may hold
+different roles in different projects, and none in others. That takes the hub flag `project-access`, which is off by
+default; while it is off, new roles are given across the tenant only. An access key or a fleet step can hold less than
+the person it acts for.
+
+The refusals below are worded as from 0.8.0. An earlier hub answers `missing permission 'chunk:control'` and names no
+area.
 
 | What you see                                                 | What it means                                                                                                                                                                                            |
 | ------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -81,9 +86,11 @@ access key or a fleet step can hold less than the person it acts for.
 
 From 0.8.0, `winter hub whoami` shows who you act as, and `winter hub verb list` says what each verb allows.
 
-When access is missing, ask the operator for that verb in that area, and stop there. Granting roles, inviting people and
-[handing work over](./work/inspect.md#find-what-waits-for-a-person) are the operator's to do, even when your own access
-would allow them. Never widen your own access, or look for another command, key or identity that gets past a refusal.
+When access is missing, ask the operator for that verb in that area, and stop there. If the area is a project, say that
+a role in one project needs `project-access` on, so the operator may have to choose between that and a role across the
+tenant. Granting roles, inviting people and [handing work over](./work/inspect.md#find-what-waits-for-a-person) are the
+operator's to do, even when your own access would allow them. Never widen your own access, or look for another command,
+key or identity that gets past a refusal.
 
 On connection or authorization failure, report the target, command, and sanitized error. Preserve the distinction
 between unreachable hub, expired login, denied permission, and unknown resource; none justifies silently switching

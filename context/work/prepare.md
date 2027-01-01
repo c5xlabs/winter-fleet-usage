@@ -80,7 +80,7 @@ capabilities, and no remaining holds. Inspect those facts through [inspect.md](.
 not start.
 
 The tenant has one queue, shared by its projects. With `queue:reorder` across the tenant, a move may pass other
-projects' chunks, so inspect the full queue and local priority policy first. With it in some projects only, your chunks
-move among the places those projects already hold, and every other chunk stays where it was.
+projects' chunks, so inspect the full queue and local priority policy first. From 0.8.0 you may hold it in some projects
+only. Then your chunks move among the places those projects already hold, and every other chunk stays where it was.
 
 [Back to work](./index.md)
