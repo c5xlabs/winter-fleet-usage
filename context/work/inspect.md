@@ -30,9 +30,10 @@ Read relevant events rather than restarting on the strength of a status badge:
 winter hub events --chunk "$CHUNK" --project "$PROJECT" --limit 30 --tenant "$TENANT" --hub-url "$HUB_URL"
 ```
 
-`--actor` shows what was changed on the hub instead of what happened to the work: `agents` for every agent, or
-`identity:ID` for one automation identity, or `key:ID` for one access key, each by its id. `agents` leaves out what was
-done with a key, since a person may be using it.
+`--actor` shows what was changed on the hub instead of what happened to the work: `agents` for every agent and sentinel,
+or one `sentinel:ID`, `identity:ID` (an automation identity) or `key:ID` (an access key), each by its id. `agents`
+leaves out what was done with a key, since a person may be using it. Hubs that do not serve sentinels refuse
+`sentinel:ID`.
 
 ```sh
 winter hub events --actor agents --limit 30 --tenant "$TENANT" --hub-url "$HUB_URL"
